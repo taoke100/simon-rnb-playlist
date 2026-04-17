@@ -14,9 +14,10 @@ body {
   min-height: 100vh;
 }
 
+/* ===== HERO ===== */
 .hero {
   background: linear-gradient(135deg, #1a0a2e 0%, #0f0f23 50%, #1a0a1a 100%);
-  padding: 60px 20px 50px;
+  padding: 40px 20px 35px;
   text-align: center;
   border-bottom: 1px solid #2a1a3e;
   position: relative;
@@ -26,53 +27,50 @@ body {
 .hero::before {
   content: '';
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at 30% 50%, rgba(120, 40, 180, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 70% 50%, rgba(200, 60, 120, 0.06) 0%, transparent 50%);
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(120,40,180,0.1) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(200,60,120,0.08) 0%, transparent 50%);
   animation: shimmer 8s ease-in-out infinite alternate;
 }
 
 @keyframes shimmer {
-  0% { transform: translate(0, 0) rotate(0deg); }
-  100% { transform: translate(-5%, 5%) rotate(3deg); }
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-5%,5%); }
 }
 
 .hero-content { position: relative; z-index: 1; }
 
 .hero h1 {
-  font-size: 2.4em;
+  font-size: 2.2em;
   font-weight: 800;
   background: linear-gradient(135deg, #e8c4f0, #f090b0, #c8a0e8);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 12px;
-  letter-spacing: -0.5px;
+  margin-bottom: 10px;
 }
 
 .hero p {
   color: #8a7a9a;
-  font-size: 1.05em;
-  margin-bottom: 28px;
+  font-size: 0.95em;
+  margin-bottom: 22px;
 }
 
 .search-box {
-  max-width: 500px;
+  max-width: 460px;
   margin: 0 auto;
   position: relative;
 }
 
 .search-box input {
   width: 100%;
-  padding: 14px 50px 14px 22px;
+  padding: 12px 48px 12px 20px;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(200,160,232,0.2);
   border-radius: 50px;
   color: #e0d6c8;
-  font-size: 1em;
+  font-size: 0.95em;
   outline: none;
   transition: all 0.3s;
 }
@@ -84,66 +82,175 @@ body {
 }
 
 .search-box input::placeholder { color: #6a5a7a; }
+.search-icon { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); opacity: 0.4; }
 
-.search-icon {
-  position: absolute;
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.2em;
-  opacity: 0.4;
+/* ===== INTRO ===== */
+.intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
+@media (max-width: 700px) {
+  .intro { grid-template-columns: 1fr; }
+}
+
+.intro-card {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.intro-card h2 {
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #c8a0e8;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.intro-card p {
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: #8a7a9a;
+}
+
+.intro-card ul {
+  list-style: none;
+  font-size: 0.88em;
+  line-height: 2;
+  color: #8a7a9a;
+}
+
+.intro-card ul li::before {
+  content: '♫ ';
+  color: #c8a0e8;
+}
+
+/* ===== PLAYER ===== */
+.player-section {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 20px;
+}
+
+.player-wrap {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(200,160,232,0.15);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.player-header {
+  padding: 16px 20px;
+  background: rgba(200,160,232,0.06);
+  border-bottom: 1px solid rgba(200,160,232,0.1);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-status {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #c8a0e8;
+  box-shadow: 0 0 8px rgba(200,160,232,0.6);
+}
+
+.player-status.playing {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.now-playing {
+  font-size: 0.9em;
+  color: #c8a0e8;
+  font-weight: 600;
+}
+
+#youtube-player {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+  display: block;
+}
+
+.player-hint {
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.78em;
+  color: #4a3a5a;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+/* ===== SONG LIST ===== */
 .container {
   max-width: 900px;
   margin: 0 auto;
   padding: 30px 20px 60px;
 }
 
+.section-title {
+  font-size: 1.05em;
+  font-weight: 700;
+  color: #c8a0e8;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(200,160,232,0.2), transparent);
+}
+
 .stats {
   display: flex;
-  gap: 30px;
+  gap: 16px;
   justify-content: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 
 .stat {
   text-align: center;
-  padding: 12px 24px;
+  padding: 10px 20px;
   background: rgba(255,255,255,0.03);
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid rgba(255,255,255,0.05);
 }
 
-.stat .num {
-  font-size: 1.8em;
-  font-weight: 800;
-  color: #c8a0e8;
-}
+.stat .num { font-size: 1.5em; font-weight: 800; color: #c8a0e8; }
+.stat .label { font-size: 0.72em; color: #5a4a6a; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
 
-.stat .label {
-  font-size: 0.8em;
-  color: #6a5a7a;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-top: 2px;
-}
-
-.song-list { display: flex; flex-direction: column; gap: 6px; }
+.song-list { display: flex; flex-direction: column; gap: 5px; }
 
 .song-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 20px;
+  gap: 14px;
+  padding: 12px 18px;
   background: rgba(255,255,255,0.025);
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid rgba(255,255,255,0.04);
   cursor: pointer;
   transition: all 0.2s;
-  text-decoration: none;
-  color: inherit;
   position: relative;
   overflow: hidden;
 }
@@ -151,9 +258,7 @@ body {
 .song-item::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
+  left: 0; top: 0; bottom: 0;
   width: 3px;
   background: linear-gradient(to bottom, #c8a0e8, #f090b0);
   opacity: 0;
@@ -161,112 +266,122 @@ body {
 }
 
 .song-item:hover {
-  background: rgba(200,160,232,0.08);
+  background: rgba(200,160,232,0.07);
   border-color: rgba(200,160,232,0.15);
   transform: translateX(4px);
 }
 
 .song-item:hover::before { opacity: 1; }
-
+.song-item.active { background: rgba(200,160,232,0.1); border-color: rgba(200,160,232,0.25); }
+.song-item.active::before { opacity: 1; }
 .song-item.hidden { display: none; }
 
 .song-num {
-  font-size: 0.85em;
+  font-size: 0.8em;
   font-weight: 700;
-  color: #4a3a5a;
-  min-width: 28px;
+  color: #3a2a4a;
+  min-width: 26px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
-.song-num.playing {
-  color: #c8a0e8;
-  animation: pulse 1.5s ease-in-out infinite;
-}
+.song-item.active .song-num { color: #c8a0e8; }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.song-icon {
-  font-size: 1.4em;
-  min-width: 36px;
-  text-align: center;
-}
+.song-icon { font-size: 1.2em; min-width: 34px; text-align: center; }
 
 .song-info { flex: 1; min-width: 0; }
 
 .song-title {
-  font-size: 1em;
+  font-size: 0.95em;
   font-weight: 600;
   color: #d8cec0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .song-artist {
-  font-size: 0.8em;
-  color: #6a5a7a;
+  font-size: 0.75em;
+  color: #5a4a6a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.song-badge {
-  font-size: 0.7em;
-  padding: 3px 10px;
-  background: rgba(200,160,232,0.1);
-  border-radius: 20px;
-  color: #a080c0;
-  white-space: nowrap;
-  border: 1px solid rgba(200,160,232,0.15);
+.song-duration {
+  font-size: 0.78em;
+  color: #4a3a5a;
+  min-width: 40px;
+  text-align: right;
 }
 
-.play-btn {
-  font-size: 1.1em;
+.play-indicator {
+  font-size: 0.85em;
+  color: #c8a0e8;
+  min-width: 24px;
+  text-align: center;
   opacity: 0;
   transition: opacity 0.2s;
-  padding: 6px;
 }
 
-.song-item:hover .play-btn { opacity: 1; }
+.song-item:hover .play-indicator,
+.song-item.active .play-indicator { opacity: 1; }
+.song-item.active .play-indicator { animation: pulse 1.5s ease-in-out infinite; }
 
-.footer {
-  text-align: center;
-  padding: 30px 20px;
-  color: #3a2a4a;
-  font-size: 0.85em;
-}
-
-.footer a { color: #6a5a7a; text-decoration: none; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
 .no-results {
   text-align: center;
   padding: 60px 20px;
   color: #5a4a6a;
-  font-size: 1.1em;
+  font-size: 1em;
 }
 
-.no-results span { font-size: 3em; display: block; margin-bottom: 16px; }
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #3a2a4a;
+  font-size: 0.82em;
+}
+
+.footer a { color: #5a4a6a; text-decoration: none; }
+
+/* ===== CONTROLS ===== */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  color: #6a5a7a;
+  cursor: pointer;
+  font-size: 0.85em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.ctrl-btn:hover { background: rgba(200,160,232,0.1); color: #c8a0e8; }
 
 @media (max-width: 600px) {
-  .hero h1 { font-size: 1.7em; }
-  .stats { gap: 12px; }
-  .stat { padding: 10px 16px; }
-  .song-item { padding: 12px 14px; gap: 12px; }
-  .song-badge { display: none; }
+  .hero h1 { font-size: 1.6em; }
+  .player-hint { font-size: 0.72em; }
+  .song-item { padding: 10px 14px; gap: 10px; }
 }
 </style>
 </head>
 <body>
 
+<!-- HERO -->
 <div class="hero">
   <div class="hero-content">
     <h1>西蒙的R&B音乐合集</h1>
-    <p>54首浪漫R&B / 情歌精选 · 点击即可在YouTube播放</p>
+    <p>54首浪漫R&B / 情歌精选 · 点击即可播放</p>
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="搜索歌曲或艺术家..." oninput="filterSongs()">
       <span class="search-icon">🔍</span>
@@ -274,121 +389,173 @@ body {
   </div>
 </div>
 
+<!-- INTRO -->
+<div class="intro">
+  <div class="intro-card">
+    <h2>🎧 关于这个合集</h2>
+    <p>这是西蒙精心整理的R&B情歌合集，收录了54首最经典的浪漫R&B曲目。从ZAYN的《PILLOWTALK》到Beyoncé的《Drunk In Love》，从The Weeknd的《The Hills》到Miguel的《Adorn》，每一首都是关于爱、欲望与情感的绝佳表达。</p>
+    <p style="margin-top:12px;">适合深夜独处、约会背景、放松解压聆听。点击任意歌曲即可开启播放体验。</p>
+  </div>
+  <div class="intro-card">
+    <h2>🎶 曲目风格</h2>
+    <ul>
+      <li>当代R&B情歌 (ZAYN, SZA, 6LACK, Bryson Tiller)</li>
+      <li>Hip-Hop甜蜜风格 (Drake, Chris Brown, Tory Lanez)</li>
+      <li>慢摇骚灵 (Jhené Aiko, H.E.R., Daniel Caesar)</li>
+      <li>经典灵魂 (Sade, R. Kelly, Trey Songz)</li>
+      <li>Fifty Shades电影原声 (The Weeknd, Ellie Goulding, Sia)</li>
+      <li>更多精选浪漫曲目持续更新...</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div class="player-section">
+  <div class="player-wrap">
+    <div class="player-header">
+      <div class="player-status" id="playerStatus"></div>
+      <div class="now-playing" id="nowPlaying">选择一首歌曲开始播放</div>
+      <div class="controls">
+        <button class="ctrl-btn" onclick="prevSong()" title="上一首">⏮</button>
+        <button class="ctrl-btn" onclick="toggleShuffle()" id="shuffleBtn" title="随机播放">🔀</button>
+        <button class="ctrl-btn" onclick="nextSong()" title="下一首">⏭</button>
+      </div>
+    </div>
+    <div id="youtube-player"></div>
+    <div class="player-hint">点击下方歌曲列表开始播放 · 支持上一首/下一首控制 · 🔀可开启随机播放模式</div>
+  </div>
+</div>
+
+<!-- SONG LIST -->
 <div class="container">
+  <div class="section-title">歌曲列表</div>
   <div class="stats">
     <div class="stat"><div class="num">54</div><div class="label">首歌曲</div></div>
     <div class="stat"><div class="num">40+</div><div class="label">位艺术家</div></div>
     <div class="stat"><div class="num">R&B</div><div class="label">风格</div></div>
   </div>
-
-  <div class="song-list" id="songList">
-    <!-- Songs inserted by JS -->
-  </div>
-
-  <div class="no-results" id="noResults" style="display:none;">
-    <span>🎵</span>
-    <p>没有找到匹配的歌曲</p>
-  </div>
+  <div class="song-list" id="songList"></div>
+  <div class="no-results" id="noResults" style="display:none;">🎵 没有找到匹配的歌曲</div>
 </div>
 
 <div class="footer">
-  <p>西蒙的R&B音乐合集 · 数据来源YouTube</p>
+  <p>西蒙的R&B音乐合集 · Powered by YouTube</p>
 </div>
 
+<!-- YOUTUBE IFRAME API -->
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
-const songs = [
-  {n:"1",  artist:"ZAYN",                    title:"PILLOWTALK",                   ft:"",                query:"ZAYN+PILLOWTALK+official+video"},
-  {n:"2",  artist:"Chris Brown",              title:"Back to Sleep",               ft:"",                query:"Chris+Brown+Back+to+Sleep+official+video"},
-  {n:"3",  artist:"The Weeknd",               title:"Earned It",                   ft:"(Fifty Shades of Grey)", query:"The+Weeknd+Earned+It+official+video"},
-  {n:"4",  artist:"Miguel",                   title:"R.A.N.",                      ft:"",                query:"Miguel+R.A.N.+official+video"},
-  {n:"5",  artist:"The Weeknd",               title:"High For This",               ft:"",                query:"The+Weeknd+High+For+This+official+video"},
-  {n:"6",  artist:"Zandros Ft. Limi",         title:"Obsessed",                    ft:"",                query:"Zandros+Limi+Obsessed"},
-  {n:"7",  artist:"Bryson Tiller",            title:"Exchanged",                   ft:"",                query:"Bryson+Tiller+Exchanged+official+video"},
-  {n:"8",  artist:"6LACK",                    title:"Long Nights",                 ft:"",                query:"6LACK+Long+Nights+official+video"},
-  {n:"9",  artist:"Tory Lanez",               title:"Temperature Rising",          ft:"",                query:"Tory+Lanez+Temperature+Rising"},
-  {n:"10", artist:"Summer Walker",            title:"Girls Need Love",            ft:"",                query:"Summer+Walker+Girls+Need+Love"},
-  {n:"11", artist:"Usher",                    title:"Climax",                      ft:"",                query:"Usher+Climax+official+video"},
-  {n:"12", artist:"Tory Lanez",               title:"Friends With Benefits",       ft:"",                query:"Tory+Lanez+Friends+With+Benefits"},
-  {n:"13", artist:"Trey Songz",               title:"Neighbors Know My Name",      ft:"",                query:"Trey+Songz+Neighbors+Know+My+Name"},
-  {n:"14", artist:"Drake",                    title:"Fire & Desire",               ft:"",                query:"Drake+Fire+Desire+official+video"},
-  {n:"15", artist:"Ciara",                    title:"Body Party",                  ft:"",                query:"Ciara+Body+Party+official+video"},
-  {n:"16", artist:"Daniel Caesar Ft. Kali Uchis", title:"Get You",                ft:"",                query:"Daniel+Caesar+Get+You+ft+Kali+Uchis"},
-  {n:"17", artist:"H.E.R.",                   title:"Focus",                       ft:"",                query:"H.E.R.+Focus+official+video"},
-  {n:"18", artist:"PARTYNEXTDOOR",           title:"Persian Rugs",                 ft:"",                query:"PARTYNEXTDOOR+Persian+Rugs"},
-  {n:"19", artist:"The Weeknd",               title:"Call Out My Name",            ft:"",                query:"The+Weeknd+Call+Out+My+Name+official+video"},
-  {n:"20", artist:"Chris Brown",              title:"Under The Influence",         ft:"",                query:"Chris+Brown+Under+The+Influence"},
-  {n:"21", artist:"SZA",                     title:"Snooze",                      ft:"",                query:"SZA+Snooze+acoustic+video"},
-  {n:"22", artist:"Sade",                    title:"No Ordinary Love",            ft:"",                query:"Sade+No+Ordinary+Love+official+video"},
-  {n:"23", artist:"Rihanna",                 title:"Skin",                        ft:"",                query:"Rihanna+Skin+official+video"},
-  {n:"24", artist:"J. Cole Ft. Drake",        title:"In The Morning",              ft:"",                query:"J+Cole+In+The+Morning+ft+Drake"},
-  {n:"25", artist:"Vector Ft. GoodGirl LA",  title:"Early Momo",                   ft:"",                query:"Vector+Early+Momo+ft+GoodGirl+LA"},
-  {n:"26", artist:"Jeremih",                  title:"Birthday Sex",                ft:"",                query:"Jeremih+Birthday+Sex+official+video"},
-  {n:"27", artist:"Tory Lanez Ft. Chris Brown", title:"The Take",                 ft:"",                query:"Tory+Lanez+The+Take+ft+Chris+Brown"},
-  {n:"28", artist:"Bryson Tiller",            title:"I Need Her",                  ft:"",                query:"Bryson+Tiller+I+Need+Her"},
-  {n:"29", artist:"SZA",                     title:"Saturn",                      ft:"",                query:"SZA+Saturn+official+video"},
-  {n:"30", artist:"6LACK Ft. Jhené Aiko",    title:"First Fuck",                  ft:"",                query:"6LACK+First+Fuck+ft+Jhene+Aiko"},
-  {n:"31", artist:"Tory Lanez",               title:"Karreuche",                   ft:"",                query:"Tory+Lanez+Karreuche"},
-  {n:"32", artist:"Beyoncé Ft. Jay-Z",        title:"Drunk In Love",               ft:"",                query:"Beyonce+Drunk+In+Love+ft+Jay+Z+official+video"},
-  {n:"33", artist:"Bryson Tiller",            title:"Don't",                       ft:"",                query:"Bryson+Tiller+Dont"},
-  {n:"34", artist:"Selena Gomez Ft. Gucci Mane", title:"Fetish",                 ft:"",                query:"Selena+Gomez+Fetish+ft+Gucci+Mane"},
-  {n:"35", artist:"PARTYNEXTDOOR",           title:"Break From Toronto",          ft:"",                query:"PARTYNEXTDOOR+Break+From+Toronto"},
-  {n:"36", artist:"6LACK",                    title:"PRBLMS",                      ft:"",                query:"6LACK+PRBLMS+official+video"},
-  {n:"37", artist:"Miguel",                   title:"Adorn",                       ft:"",                query:"Miguel+Adorn+official+video"},
-  {n:"38", artist:"Beyoncé",                  title:"Dance For You",               ft:"",                query:"Beyonce+Dance+For+You+official+video"},
-  {n:"39", artist:"R. Kelly",                title:"It Seems Like You're Ready",   ft:"",                query:"R+Kelly+It+Seems+Like+You+Ready"},
-  {n:"40", artist:"Jeremih Ft. Lil Wayne",   title:"All The Time",                ft:"ft. Natasha Mosley", query:"Jeremih+All+The+Time+ft+Lil+Wayne"},
-  {n:"41", artist:"Miguel Ft. Kendrick Lamar", title:"How Many Drinks?",           ft:"",                query:"Miguel+How+Many+Drinks+ft+Kendrick+Lamar"},
-  {n:"42", artist:"The Weeknd",               title:"The Hills",                   ft:"",                query:"The+Weeknd+The+Hills+official+video"},
-  {n:"43", artist:"The Weeknd",               title:"Often",                       ft:"",                query:"The+Weeknd+Often+official+video"},
-  {n:"44", artist:"Jhené Aiko",               title:"The Worst",                   ft:"",                query:"Jhene+Aiko+The+Worst+official+video"},
-  {n:"45", artist:"Chris Brown",              title:"Take You Down",               ft:"",                query:"Chris+Brown+Take+You+Down"},
-  {n:"46", artist:"FKA Twigs",               title:"Two Weeks",                    ft:"",                query:"FKA+Twigs+Two+Weeks+official+video"},
-  {n:"47", artist:"DVSN",                     title:"Too Deep",                    ft:"",                query:"DVSN+Too+Deep+official+video"},
-  {n:"48", artist:"The Weeknd",               title:"Wicked Games",                ft:"",                query:"The+Weeknd+Wicked+Games+official+video"},
-  {n:"49", artist:"Sia",                     title:"Helium",                       ft:"(Fifty Shades darker)", query:"Sia+Helium+official+video"},
-  {n:"50", artist:"Beyoncé",                  title:"Crazy In Love",               ft:"(Remix ft. Jay-Z)", query:"Beyonce+Crazy+In+Love+Remix+ft+Jay+Z"},
-  {n:"51", artist:"Halsey",                  title:"Not Afraid Anymore",           ft:"(Fifty Shades)", query:"Halsey+Not+Afraid+Anymore"},
-  {n:"52", artist:"ZAYN & Taylor Swift",      title:"I Don't Want To Live Forever", ft:"(Fifty Shades)", query:"ZAYN+Taylor+Swift+I+Don't+Want+To+Live+Forever"},
-  {n:"53", artist:"Khalid & H.E.R.",          title:"This Way",                     ft:"",                query:"Khalid+H.E.R.+This+Way"},
-  {n:"54", artist:"Ellie Goulding",           title:"Love Me Like You Do",          ft:"(Fifty Shades)", query:"Ellie+Goulding+Love+Me+Like+You+Do+official+video"},
-];
+const songs = [{"n": "1", "artist": "ZAYN", "title": "PILLOWTALK", "vid": "C_3d6GntKbk"}, {"n": "2", "artist": "Chris Brown", "title": "Back to Sleep", "vid": "OQLuhelCaDQ"}, {"n": "3", "artist": "The Weeknd", "title": "Earned It", "vid": "waU75jdUnYw"}, {"n": "4", "artist": "Miguel", "title": "R.A.N.", "vid": "Rat_zakJj6k"}, {"n": "5", "artist": "The Weeknd", "title": "High For This", "vid": "tQvRU1L2phw"}, {"n": "6", "artist": "Zandros Ft. Limi", "title": "Obsessed", "vid": "vidoXgLuqlo"}, {"n": "7", "artist": "Bryson Tiller", "title": "Exchanged", "vid": "aj9coPGuFkM"}, {"n": "8", "artist": "6LACK", "title": "Long Nights", "vid": "9PZEM5mtG9s"}, {"n": "9", "artist": "Tory Lanez", "title": "Temperature Rising", "vid": "H4sNzMCR8J8"}, {"n": "10", "artist": "Summer Walker", "title": "Girls Need Love", "vid": "1l8vIAvAerE"}, {"n": "11", "artist": "Usher", "title": "Climax", "vid": "nNTyfVh3nmU"}, {"n": "12", "artist": "Tory Lanez", "title": "Friends With Benefits", "vid": "kOHEhoS1f4o"}, {"n": "13", "artist": "Trey Songz", "title": "Neighbors Know My Name", "vid": "E98IYokujSY"}, {"n": "14", "artist": "Drake", "title": "Fire & Desire", "vid": "afOTGA7LGpw"}, {"n": "15", "artist": "Ciara", "title": "Body Party", "vid": "B9rSBcoX9ak"}, {"n": "16", "artist": "Daniel Caesar Ft. Kali Uchis", "title": "Get You", "vid": "uQFVqltOXRg"}, {"n": "17", "artist": "H.E.R.", "title": "Focus", "vid": "Z5ze4CUAkE8"}, {"n": "18", "artist": "PARTYNEXTDOOR", "title": "Persian Rugs", "vid": "4NYGgJlY3Uw"}, {"n": "19", "artist": "The Weeknd", "title": "Call Out My Name", "vid": "M4ZoCHID9GI"}, {"n": "20", "artist": "Chris Brown", "title": "Under The Influence", "vid": "pfxyk1glEq4"}, {"n": "21", "artist": "SZA", "title": "Snooze", "vid": "LDY_XyxBu8A"}, {"n": "22", "artist": "Sade", "title": "No Ordinary Love", "vid": "_WcWHZc8s2I"}, {"n": "23", "artist": "Rihanna", "title": "Skin", "vid": "Q1Fa0_Iyf0g"}, {"n": "24", "artist": "J. Cole Ft. Drake", "title": "In The Morning", "vid": "vsdLE_bgM3I"}, {"n": "25", "artist": "Vector Ft. GoodGirl LA", "title": "Early Momo", "vid": "PU2dnlpQNOg"}, {"n": "26", "artist": "Jeremih", "title": "Birthday Sex", "vid": "vYMxOzxKYYo"}, {"n": "27", "artist": "Tory Lanez Ft. Chris Brown", "title": "The Take", "vid": "1QQTT5tktH4"}, {"n": "28", "artist": "Bryson Tiller", "title": "I Need Her", "vid": "Uk5AGRodjyk"}, {"n": "29", "artist": "SZA", "title": "Saturn", "vid": "2Lpv6NJDgIA"}, {"n": "30", "artist": "6LACK Ft. Jhené Aiko", "title": "First Fuck", "vid": "YMx2S9alPnk"}, {"n": "31", "artist": "Tory Lanez", "title": "Karreuche", "vid": "wnMhpMq0KGo"}, {"n": "32", "artist": "Beyoncé Ft. Jay-Z", "title": "Drunk In Love", "vid": "p1JPKLa-Ofc"}, {"n": "33", "artist": "Bryson Tiller", "title": "Don't", "vid": "d7cVLE4SaN0"}, {"n": "34", "artist": "Selena Gomez Ft. Gucci Mane", "title": "Fetish", "vid": "STO4-8vkG0U"}, {"n": "35", "artist": "PARTYNEXTDOOR", "title": "Break From Toronto", "vid": "lXYq9ImJIN8"}, {"n": "36", "artist": "6LACK", "title": "PRBLMS", "vid": "fS9m0Ac8PCU"}, {"n": "37", "artist": "Miguel", "title": "Adorn", "vid": "8dM5QYdTo08"}, {"n": "38", "artist": "Beyoncé", "title": "Dance For You", "vid": "PGc9n6BiWXA"}, {"n": "39", "artist": "R. Kelly", "title": "It Seems Like You're Ready", "vid": "P0UYrhYm2Rc"}, {"n": "40", "artist": "Jeremih Ft. Lil Wayne", "title": "All The Time", "vid": "3L9N91NCS1w"}, {"n": "41", "artist": "Miguel Ft. Kendrick Lamar", "title": "How Many Drinks?", "vid": "nY-Xk3sGr6Q"}, {"n": "42", "artist": "The Weeknd", "title": "The Hills", "vid": "yzTuBuRdAyA"}, {"n": "43", "artist": "The Weeknd", "title": "Often", "vid": "JPIhUaONiLU"}, {"n": "44", "artist": "Jhené Aiko", "title": "The Worst", "vid": "6dvp6gVpA9A"}, {"n": "45", "artist": "Chris Brown", "title": "Take You Down", "vid": "sGLOE9LVNmc"}, {"n": "46", "artist": "FKA Twigs", "title": "Two Weeks", "vid": "3yDP9MKVhZc"}, {"n": "47", "artist": "DVSN", "title": "Too Deep", "vid": "x9wX6fZ65q0"}, {"n": "48", "artist": "The Weeknd", "title": "Wicked Games", "vid": "O1OTWCd40bc"}, {"n": "49", "artist": "Sia", "title": "Helium", "vid": "t94vmNGDXds"}, {"n": "50", "artist": "Beyoncé", "title": "Crazy In Love", "vid": "ViwtNLUqkMY"}, {"n": "51", "artist": "Halsey", "title": "Not Afraid Anymore", "vid": "JQUlLw6DDkA"}, {"n": "52", "artist": "ZAYN & Taylor Swift", "title": "I Don't Want To Live Forever", "vid": "AY9blLYMKnI"}, {"n": "53", "artist": "Khalid & H.E.R.", "title": "This Way", "vid": "duZ85VKPEp0"}, {"n": "54", "artist": "Ellie Goulding", "title": "Love Me Like You Do", "vid": "AJtDXIazrMo"}];
 
-const songList = document.getElementById('songList');
-const noResults = document.getElementById('noResults');
+let player;
+let currentIndex = -1;
+let isShuffle = false;
+let playedIndices = [];
 
 const icons = ['🎵','💜','🎶','✨','🌙','💫','🔥','🎧','⭐','💗'];
 
-songs.forEach((song, i) => {
-  const a = document.createElement('a');
-  a.className = 'song-item';
-  a.href = 'https://www.youtube.com/results?search_query=' + song.query;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('youtube-player', {
+    height: '100%',
+    width: '100%',
+    playerVars: {
+      'autoplay': 0,
+      'controls': 1,
+      'rel': 0,
+      'modestbranding': 1,
+      'playsinline': 1
+    },
+    events: {
+      'onStateChange': onPlayerStateChange
+    }
+  });
+}
 
-  a.innerHTML = `
+function onPlayerStateChange(event) {
+  const status = document.getElementById('playerStatus');
+  if (event.data === YT.PlayerState.PLAYING) {
+    status.classList.add('playing');
+  } else {
+    status.classList.remove('playing');
+  }
+  if (event.data === YT.PlayerState.ENDED) {
+    nextSong();
+  }
+}
+
+function playSong(index) {
+  if (!player || !player.loadVideoById) return;
+  const song = songs[index];
+  player.loadVideoById(song.vid);
+  currentIndex = index;
+  updateNowPlaying(song);
+  updateActiveSong();
+}
+
+function updateNowPlaying(song) {
+  document.getElementById('nowPlaying').textContent = song.num + '. ' + song.artist + ' - ' + song.title;
+}
+
+function updateActiveSong() {
+  document.querySelectorAll('.song-item').forEach((el, i) => {
+    el.classList.toggle('active', i === currentIndex);
+  });
+}
+
+function nextSong() {
+  if (isShuffle) {
+    let next;
+    do { next = Math.floor(Math.random() * songs.length); }
+    while (songs.length > 1 && next === currentIndex);
+    playSong(next);
+  } else {
+    playSong((currentIndex + 1) % songs.length);
+  }
+}
+
+function prevSong() {
+  if (isShuffle) {
+    nextSong();
+  } else {
+    playSong((currentIndex - 1 + songs.length) % songs.length);
+  }
+}
+
+function toggleShuffle() {
+  isShuffle = !isShuffle;
+  const btn = document.getElementById('shuffleBtn');
+  btn.style.color = isShuffle ? '#c8a0e8' : '#6a5a7a';
+  if (isShuffle) playedIndices = [currentIndex];
+}
+
+// Build song list
+const songList = document.getElementById('songList');
+songs.forEach((song, i) => {
+  const item = document.createElement('div');
+  item.className = 'song-item';
+  item.onclick = () => playSong(i);
+  item.innerHTML = `
     <span class="song-num" id="num-${song.n}">${song.n}</span>
     <span class="song-icon">${icons[i % icons.length]}</span>
     <div class="song-info">
       <div class="song-title">${song.title}</div>
-      <div class="song-artist">${song.artist}${song.ft ? ' ' + song.ft : ''}</div>
+      <div class="song-artist">${song.artist}</div>
     </div>
-    ${song.query.includes('Fifty') ? '<span class="song-badge">Fifty Shades</span>' : ''}
-    <span class="play-btn">▶</span>
+    <span class="play-indicator">▶</span>
   `;
-  songList.appendChild(a);
+  songList.appendChild(item);
 });
 
 function filterSongs() {
   const q = document.getElementById('searchInput').value.toLowerCase();
-  const items = document.querySelectorAll('.song-item');
   let visible = 0;
-  items.forEach(item => {
-    const text = item.innerText.toLowerCase();
+  document.querySelectorAll('.song-item').forEach((item, i) => {
+    const text = (songs[i].title + ' ' + songs[i].artist).toLowerCase();
     const match = text.includes(q);
     item.classList.toggle('hidden', !match);
     if (match) visible++;
   });
-  noResults.style.display = visible === 0 ? 'block' : 'none';
+  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
 }
 </script>
 </body>
